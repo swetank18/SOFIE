@@ -105,18 +105,18 @@ ParserFuncSignature ParseConstant = [](RModelParser_ONNX &parser, const onnx::No
             break;
          }
          case ETensorType::BOOL: {
-            std::vector<int8_t> values(length);
+            std::vector<uint8_t> values(length);
             if (t.int32_data_size() == int(length)) {
                for (size_t i = 0; i < length; i++) {
                   auto val = t.int32_data(i);
                   if (val < 0 || val > 1)
                      throw std::runtime_error("SOFIE ONNX Parser Constant has invalid boolean value " + std::to_string(val));
-                  values[i] = static_cast<int8_t>(val);
+                  values[i] = static_cast<uint8_t>(val);
                }
             } else
                throw std::runtime_error("SOFIE ONNX Parser COnstant : invalid tensor data values");
 
-            op.reset(new ROperator_Constant<int8_t>("bool",values, shape, input_name, output_name));
+            op.reset(new ROperator_Constant<uint8_t>("bool",values, shape, input_name, output_name));
             break;
          }
          default:
